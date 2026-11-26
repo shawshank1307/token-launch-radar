@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Token Launch Radar — Pre-Token Protocol Intelligence</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div id="app" class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">DEFILLAMA SEALED SNAPSHOT · NO NETWORK · PEER-CALIBRATED MODEL</div>
+        <h1>Token Launch Radar</h1>
+      </div>
+      <div class="meta-pills" id="metaPills"></div>
+    </header>
+
+    <section class="kpis" id="kpiStrip"></section>
+
+    <section class="sandbox" id="sandboxBar">
+      <div class="sb-title">Model Sandbox (Live Recalibration)</div>
+      <label class="sb-ctrl">Growth Weight <strong id="lblGrowth">0.55</strong>
+        <input id="rngGrowth" type="range" min="0" max="1.2" step="0.05" value="0.55" />
+      </label>
+      <label class="sb-ctrl">Multichain Boost <strong id="lblChain">4.5%</strong>
+        <input id="rngChain" type="range" min="0" max="0.1" step="0.005" value="0.045" />
+      </label>
+      <label class="sb-ctrl">Maturity Floor <strong id="lblMat">0.65</strong>
+        <input id="rngMat" type="range" min="0.4" max="0.9" step="0.05" value="0.65" />
+      </label>
+      <button id="btnResetModel" type="button" class="btn-ghost">Reset Model</button>
+    </section>
+
+    <section class="controls">
+      <div class="tabs" id="scopeTabs"></div>
+      <div class="filters">
+        <input id="searchBox" type="search" placeholder="Filter protocol, slug, category, chain..." />
+        <select id="catFilter"><option value="all">All Categories</option></select>
+        <select id="chainFilter"><option value="all">All Chains</option></select>
+        <select id="minTvlFilter">
+          <option value="0">Any TVL (≥$5M)</option>
+          <option value="25000000">TVL ≥ $25M</option>
+          <option value="50000000">Watchlist Floor ≥ $50M</option>
+          <option value="250000000">TVL ≥ $250M</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="table-wrap">
+        <table class="radar-table">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <aside class="detail-pane" id="detailPane"></aside>
+    </div>
+  </div>
+
+  <script src="../data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
